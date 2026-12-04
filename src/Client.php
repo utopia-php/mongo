@@ -152,9 +152,9 @@ class Client
     private Auth $auth;
 
     /**
-     * Current Database Name
+     * Current Database Name, empty on a subclass that skips the constructor
      */
-    private string $database;
+    private string $database = '';
 
     /**
      * Database $host

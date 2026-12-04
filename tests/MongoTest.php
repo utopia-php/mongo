@@ -80,6 +80,17 @@ class MongoTest extends TestCase
             $client->setDatabase('testing');
         }
 
+        $double = new class () extends Client {
+            public function __construct()
+            {
+            }
+
+            public function __destruct()
+            {
+            }
+        };
+        self::assertSame('', $double->getDatabase());
+
         self::expectException(\InvalidArgumentException::class);
         $client->setDatabase('');
     }

@@ -63,6 +63,27 @@ class MongoTest extends TestCase
         self::assertCount(4, $this->getDatabase()->listDatabaseNames()->databases);
     }
 
+    public function testSetDatabase(): void
+    {
+        $client = $this->getDatabase();
+
+        try {
+            $client->setDatabase('testing_other');
+            self::assertSame('testing_other', $client->getDatabase());
+            $client->insert('movies', ['name' => 'Elsewhere']);
+            self::assertCount(1, $client->find('movies', ['name' => 'Elsewhere'])->cursor->firstBatch);
+
+            $client->setDatabase('testing');
+            self::assertCount(0, $client->find('movies', ['name' => 'Elsewhere'])->cursor->firstBatch);
+        } finally {
+            $client->dropDatabase([], 'testing_other');
+            $client->setDatabase('testing');
+        }
+
+        self::expectException(\InvalidArgumentException::class);
+        $client->setDatabase('');
+    }
+
     public function testCreateDocument()
     {
         $doc = $this->getDatabase()->insert(

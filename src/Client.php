@@ -152,7 +152,7 @@ class Client
     private Auth $auth;
 
     /**
-     * Default Database Name
+     * Current Database Name
      */
     private string $database;
 
@@ -679,6 +679,29 @@ class Client
         $res = \implode('', $chunks);
 
         return $this->parseResponse($res, $responseLength);
+    }
+
+    /**
+     * The database every operation without an explicit one runs against.
+     */
+    public function getDatabase(): string
+    {
+        return $this->database;
+    }
+
+    /**
+     * Point every later operation without an explicit database at $name. The name is held per client, like its
+     * socket, so a client a pool hands to one coroutine at a time carries it to no other.
+     */
+    public function setDatabase(string $name): self
+    {
+        if (empty($name)) {
+            throw new \InvalidArgumentException('Database name cannot be empty');
+        }
+
+        $this->database = $name;
+
+        return $this;
     }
 
     /**

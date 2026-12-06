@@ -11,7 +11,7 @@ COPY composer.json /usr/local/src/
 RUN composer update --ignore-platform-reqs --optimize-autoloader \
     --no-plugins --no-scripts --prefer-dist
     
-FROM appwrite/utopia-base:php-8.3-0.1.0 as compile
+FROM appwrite/utopia-base:php-8.3-2.1.10@sha256:6eb4611ee946973c6b3517c4257827eecf3aea83311cfa371b26b63d2400b0f3 as compile
 
 ENV PHP_MONGO_VERSION=2.2.1
     

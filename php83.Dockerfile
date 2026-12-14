@@ -1,4 +1,4 @@
-FROM composer:2.0 AS composer
+FROM composer:2.0@sha256:b3703ad1ca8e91a301c2653844633a9aa91734f3fb278c56e2745f58965713f3 AS composer
 
 ARG TESTING=false
 ENV TESTING=$TESTING

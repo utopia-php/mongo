@@ -1,4 +1,4 @@
-FROM composer:2.0 AS composer
+FROM composer:2.10@sha256:2cf275428757e5435a667bfc0d038b14520ca02be2b1b70d44a05c8c19e2de48 AS composer
 
 ARG TESTING=false
 ENV TESTING=$TESTING
@@ -11,7 +11,7 @@ COPY composer.json /usr/local/src/
 RUN composer update --ignore-platform-reqs --optimize-autoloader \
     --no-plugins --no-scripts --prefer-dist
     
-FROM appwrite/utopia-base:php-8.3-2.1.10@sha256:6eb4611ee946973c6b3517c4257827eecf3aea83311cfa371b26b63d2400b0f3 as compile
+FROM appwrite/utopia-base:php-8.3-2.1.12@sha256:79114ede2fb115054947b8c126beee02afb6743b6d2990a13865f5f2e22d32f1 as compile
 
 ENV PHP_MONGO_VERSION=2.2.1
     
